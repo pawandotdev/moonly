@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { Analytics } from "@vercel/analytics/react";
 import { QUOTES, STORY, NOVEL } from "./content.js";
 import "./styles.css";
 
@@ -58,6 +59,7 @@ function Setup({ onDone }) {
         Start tracking
       </button>
       <p className="fine">Your data stays on this device. Predictions are estimates, not medical advice.</p>
+      <Analytics />
     </main>
   );
 }
@@ -201,6 +203,7 @@ export default function App() {
         <button className="link" onClick={() => confirm("Delete all your data?") && setD(null)}>Reset everything</button>
         <p className="fine">Moonly gives estimates only and isn't a medical device or contraception.</p>
       </section>
+      <Analytics />
     </main>
   );
 }
